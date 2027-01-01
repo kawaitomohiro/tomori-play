@@ -1,0 +1,6 @@
+/* 幕と、上のかざり。 <div class="va"></div> にひだを描く */
+(function(){function va(el){var v='<svg viewBox="0 0 1600 90" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="vg" x2="0" y2="1"><stop stop-color="#4a0712"/><stop offset=".75" stop-color="#b01d31"/><stop offset="1" stop-color="#7d1020"/></linearGradient></defs>',n=innerWidth<760?6:10,w=1600/n;for(var i=0;i<n;i++){var x=i*w;v+='<path d="M'+x+' 0h'+w+'v52q'+(-w/2)+' 62 '+(-w)+' 0z" fill="url(#vg)"/><path d="M'+x+' 52q'+w/2+' 62 '+w+' 0" fill="none" stroke="#e2ad48" stroke-width="3" vector-effect="non-scaling-stroke"/>'}el.innerHTML=v+'</svg>'}
+[].forEach.call(document.querySelectorAll('.va'),va);
+/* 各劇のページの終わりに、全部の劇のポスターを出す */
+var f=document.querySelector('main+footer');if(!f||!window.PLAYS)return;var id=location.pathname.split('/').slice(-2)[0],d=document.createElement('section');d.className='juppon';
+d.innerHTML='<h2>ほかの劇も見る<small>ぜんぶで'+PLAYS.length+'本</small></h2><div>'+PLAYS.map(function(p,i){return '<a href="'+'../'+p.u+'"'+(p.id===id?' class="ima"':'')+'><img loading="lazy" src="../common/poster/'+p.id+'.jpg" alt="" style="object-position:'+p.q*100+'% 30%"><b style="font-family:\''+p.font+'\',serif">'+p.t.join('<br>')+'</b>'+(p.id===id?'<i>いま見ている劇</i>':'')+'</a>'}).join('')+'</div>';f.parentNode.insertBefore(d,f);})();

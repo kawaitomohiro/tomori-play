@@ -1,0 +1,46 @@
+/* 各劇のページを、入口「開演」と同じ見た目にする（2026-12-31。style.css のあとに読む） */
+.va,.cu{display:none!important}
+.kcu{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#splash::before{display:none}#splash h1{font-size:min(10.5vw,17vh);line-height:1.12;color:#ffe3a4;text-shadow:none;white-space:nowrap}#splash h1>span{display:block}
+#splash h1 i,.lit i{font-style:normal;display:inline-block;opacity:.09;animation:lit .5s steps(1) forwards}
+@keyframes lit{0%{opacity:.09}18%{opacity:.95}30%{opacity:.2}46%{opacity:1}58%{opacity:.4}100%{opacity:1;text-shadow:0 0 10px #ffb84d,0 0 38px #ff9d2e,0 0 90px #ff7a1a90}}
+#splash p{font-size:clamp(18px,2.2vw,30px)!important;margin-top:3vh;text-shadow:0 0 6px #000,0 2px 14px #000;padding:0 6vw}
+#splash{background-image:none!important}
+header.hero{height:100svh;min-height:560px;background:none!important;background-color:#050304!important}header.hero::before{display:none}
+.him{position:absolute;inset:-3%;background-size:cover;background-position:var(--fx) 40%;animation:yoru 26s ease-out both}@keyframes yoru{from{transform:scale(1.14)}to{transform:scale(1.02)}}
+.hfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hsh{position:absolute;inset:0;background:linear-gradient(#050304b0,transparent 15%),radial-gradient(ellipse at 50% 40%,transparent 38%,#050304a0 90%),linear-gradient(0deg,var(--bg) 1%,color-mix(in srgb,var(--bg),transparent 18%) 26%,transparent 62%)}
+.hti{position:absolute;left:0;right:0;bottom:4.5vh;z-index:2;text-align:center;padding:0 4vw}
+.hero .hti h1{font:400 min(8.4vw,17vh)/1.12 var(--tf),var(--min);color:var(--gold);letter-spacing:.02em;white-space:nowrap;text-shadow:0 0 4px #000,0 6px 34px #000,0 0 90px #000}.hero .hti h1 span{display:inline-block;margin:0!important}
+.hero .hti p{margin:0 auto;text-shadow:0 0 5px #000,0 1px 14px #000}.hero .hca{font:700 clamp(19px,2vw,31px)/1.6 var(--min);letter-spacing:.08em;margin-top:1.4vh!important}
+.hero .hti .acts{justify-content:center;gap:14px;margin:2.4vh 0 2vh}.hero .acts a,.hero .acts button{font-size:clamp(18px,1.6vw,25px);transition:.2s}.hero .acts button{background:var(--gold);color:#1a0d06;box-shadow:none}.hero .acts a{background:#050304b0;color:#fff;box-shadow:inset 0 0 0 2px var(--gold)}
+.hero .hin{font:700 clamp(16px,1.3vw,20px)/1.8 var(--min)}.hin .nb{display:inline-block;margin:0 .5em}.hero .hca,#splash p,#story .st-start p{text-wrap:balance;word-break:auto-phrase}
+.hbr{position:absolute;right:5.4vw;top:3.4vh;z-index:3;font:400 clamp(18px,1.9vw,30px) "Limelight",serif;color:#ffdf96;letter-spacing:.05em;text-decoration:none;text-shadow:0 0 5px #000,0 0 18px #000}
+.hero .modoru{left:5vw;top:3vh;font-size:clamp(16px,1.3vw,20px)}
+/* 場面の絵の帯 */
+#koma{display:flex;gap:10px;overflow-x:auto;padding:34px max(3vw,16px) 26px;scroll-snap-type:x proximity;scrollbar-color:var(--gold) transparent}#koma:empty{display:none}
+#koma button{all:unset;cursor:pointer;flex:0 0 min(340px,72vw);scroll-snap-align:center;overflow:hidden;background:#000}#koma img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;filter:brightness(.82);transition:.5s cubic-bezier(.2,.8,.2,1)}#koma button:hover img,#koma button:focus-visible img{filter:brightness(1.08);transform:scale(1.06)}
+/* 素材のページの上 */
+header.sub2{min-height:min(46vh,400px)!important;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;background-size:cover!important;background-position:var(--fx) 40%!important}header.sub2::before{background:radial-gradient(ellipse at 50% 30%,transparent 30%,#050304a0 95%),linear-gradient(0deg,var(--bg) 2%,color-mix(in srgb,var(--bg),transparent 30%) 34%,transparent 80%)!important}
+header.sub2 h1{font-size:clamp(44px,7vw,92px);line-height:1.2;color:var(--gold);text-shadow:0 0 4px #000,0 6px 30px #000}header.sub2 p b{display:block;margin:0 0 2px}
+/* 本文 */
+nav.pages{background:color-mix(in srgb,var(--bg),#050304 45%)}
+section.card>h2,#box h2{font-size:clamp(30px,4vw,46px)}
+.juppon>div{gap:14px}.juppon a{position:relative;overflow:hidden;text-align:center}.juppon img{aspect-ratio:3/4;margin:0;filter:brightness(.85);transition:.5s cubic-bezier(.2,.8,.2,1)}.juppon a::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050304f2 8%,#05030460 50%,transparent)}.juppon b{position:absolute;z-index:1;left:4px;right:4px;bottom:34px;font-size:clamp(18px,1.9vw,26px);line-height:1.3;text-shadow:0 1px 6px #000;color:#ffe3a4}.juppon i{position:absolute;z-index:1;left:0;right:0;bottom:9px}.juppon a:hover img{transform:scale(1.06);filter:brightness(1.05)}
+/* あらすじの始まり */
+#story .st-start{justify-content:flex-end;padding-bottom:7vh;background:linear-gradient(0deg,#050304f5 12%,#050304b0 46%,transparent 80%)}#story .st-sub{font:700 clamp(32px,5vw,62px)/1.3 var(--min);text-shadow:0 0 5px #000,0 4px 26px #000}#story .st-start p{font-size:18px}#story .st-tnote{font-size:16px!important}
+#story:not(.playing) .st-bg{background-size:cover;background-position:var(--fx,50%) 40%;-webkit-mask-image:none;mask-image:none}#story .st-start .st-modoru{margin-top:12px}
+#story .st-chap,#story .st-text{font-family:var(--min)}#story .st-prog i{background:var(--gold)}
+@media(max-width:760px){#splash h1{font-size:min(calc(84vw / var(--w,6)),15vw)}.hero .hti h1{font-size:min(calc(88vw / var(--w,6)),16vw)}.hero .hti h1 span{display:block}.hero .hca{letter-spacing:.02em}.hero .hti .acts{gap:10px}.hero .acts>*{padding:.6em 1em!important}.hbr{display:none}.hero .modoru{left:5vw;top:2.4vh}.hin .nb{display:block;margin:0}#koma{padding-top:24px}header.sub2{min-height:240px!important}.juppon b{font-size:19px}}
+@media(max-height:480px){header.hero{min-height:420px}}
+@media(prefers-reduced-motion:reduce){.him,#splash h1 i{animation-duration:.01s!important;animation-delay:0s!important}}
+@media print{#koma{display:none}header.sub2{min-height:0!important}}
+/* あらすじの文の後ろだけ暗くする。明るい絵の上でも読める。文の高さに合わせてのびる */
+#story .st-text{isolation:isolate}
+#story .st-text:not(.st-end)::before{content:"";position:absolute;z-index:-1;left:-50vw;right:-50vw;top:-80px;bottom:-90px;background:linear-gradient(rgba(3,5,20,0),rgba(3,5,20,.6) 95px,rgba(3,5,20,.74));pointer-events:none}
+/* 広い画面では、文のない右側の絵を暗くしすぎない */
+@media(min-width:900px){#story .st-text:not(.st-end)::before{-webkit-mask-image:linear-gradient(90deg,#000 62%,rgba(0,0,0,.3) 82%);mask-image:linear-gradient(90deg,#000 62%,rgba(0,0,0,.3) 82%)}}
+/* 両わきの幕に、ボタンと案内が隠れないようにする */
+#story .st-bar{padding-left:5.6vw;padding-right:5.6vw}
+#story .st-hint{right:5.6vw}
+@media(max-width:560px){#story .st-bar{padding-left:4.4vw;padding-right:4.4vw;gap:3px}#story .st-bar button{padding:7px 6px;font-size:12.5px}}

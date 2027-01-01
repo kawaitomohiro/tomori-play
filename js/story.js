@@ -69,20 +69,20 @@
     root.innerHTML =
       '<div class="st-amb"></div><div class="st-bg"></div><div class="st-bg"></div><div class="st-shade"></div><canvas class="st-fx" aria-hidden="true"></canvas><div class="st-chap" aria-hidden="true"></div><div class="st-prog"><i></i></div>' +
       '<div class="st-start"><div class="st-sub">どんなお話？</div>' +
-      '<p>まず、あらすじを見てください（約8分・結末まで・絵本のように、画面を押すと進みます）。</p>' +
-      '<p class="st-tnote">先生は、下の「🎓 先生向け」を押すと、場面ごとの演じ方のコツも出ます。</p>' +
+      '<p>あらすじを、絵本のように、終わりまで見られます（約8分）。画面を押すと進みます。</p>' +
+      '<p class="st-tnote">先生は、下の「先生向け」を押すと、場面ごとの演じ方のコツも出ます。</p>' +
       '<button type="button" class="st-go" data-snd="1">♪ 音ありで見る</button><button type="button" class="st-go st-quiet" data-snd="0">音なしで見る</button>' +
-      '<button type="button" class="st-skipnow">あらすじをとばす</button></div>' +
+      '<button type="button" class="st-skipnow">あらすじを見ないで、台本へ</button></div>' +
       '<div class="st-text" aria-live="polite"></div>' +
-      '<div class="st-bar"><button type="button" class="st-back" aria-label="前の場面へ">‹ もどる</button><div class="st-dots"></div>' +
-      '<button type="button" class="st-tch" aria-pressed="false">🎓 先生向け</button><button type="button" class="st-snd" aria-label="音を切りかえる"></button><button type="button" class="st-skip">とばす ›</button></div>' +
+      '<div class="st-bar"><button type="button" class="st-back" aria-label="前の場面へ">‹ 前へ</button><div class="st-dots"></div>' +
+      '<button type="button" class="st-tch" aria-pressed="false">先生向け</button><button type="button" class="st-snd" aria-label="音を切りかえる"></button><button type="button" class="st-skip">台本へ ›</button></div>' +
       '<div class="st-hint">画面を押すと、次へ</div>';
     document.body.appendChild(root);
     layers = root.querySelectorAll('.st-bg');
     var d = root.querySelector('.st-dots');
     root.querySelectorAll('.st-go').forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); sound = b.getAttribute('data-snd') === '1'; begin(); }); });
-    root.querySelector('.st-skipnow').addEventListener('click', function (e) { e.stopPropagation(); close(); });
-    root.querySelector('.st-skip').addEventListener('click', function (e) { e.stopPropagation(); close(); });
+    root.querySelector('.st-skipnow').addEventListener('click', function (e) { e.stopPropagation(); close('haiyaku'); });
+    root.querySelector('.st-skip').addEventListener('click', function (e) { e.stopPropagation(); close('haiyaku'); });
     root.querySelector('.st-back').addEventListener('click', function (e) { e.stopPropagation(); go(cur - 1); });
     var tb = root.querySelector('.st-tch');
     function tchLabel() { tb.setAttribute('aria-pressed', tch ? 'true' : 'false'); tb.classList.toggle('on', tch); }
@@ -131,7 +131,7 @@
       box.innerHTML = '<p class="l" style="--d:0"><q>おぼえておいて。ルーチェの代わりに、ずっと。</q></p>' +
         '<p class="l" style="--d:1">猫のチャチャから、お客さんへのお願いです。</p>' +
         '<p class="l st-big" style="--d:2.4">おしまい</p>' +
-        '<p class="l" style="--d:3.2"><button type="button" class="st-tohai">🎟️ 人数を入れて台本を見る</button> <button type="button" class="st-again">もう一度見る</button></p>';
+        '<p class="l" style="--d:3.2"><button type="button" class="st-tohai">人数を入れて台本を見る</button> <button type="button" class="st-again">もう一度見る</button></p>';
       box.querySelector('.st-tohai').addEventListener('click', function (e) { e.stopPropagation(); close('haiyaku'); });
       box.querySelector('.st-again').addEventListener('click', function (e) { e.stopPropagation(); go(0); });
     } else {
@@ -139,7 +139,7 @@
       var first = !!s.ch && (i === 0 || !prevWasBack), wait = first ? 2.5 : 0.4;
       var h = '<div class="k l" style="--d:' + (wait - 0.2) + '">' + s.chap + '</div>';
       s.lines.forEach(function (t, j) { h += '<p class="l" style="--d:' + (wait + j * 1.1) + '">' + t + '</p>'; });
-      if (tch && s.tip) h += '<div class="st-tip l" style="--d:' + (wait + s.lines.length * 1.1) + '"><b>🎓 演じ方のコツ</b>' + s.tip + '</div>';
+      if (tch && s.tip) h += '<div class="st-tip l" style="--d:' + (wait + s.lines.length * 1.1) + '"><b>演じ方のコツ</b>' + s.tip + '</div>';
       box.innerHTML = h;
       var cp = root.querySelector('.st-chap');
       cp.classList.remove('on'); void cp.offsetWidth;
@@ -206,7 +206,7 @@
     if (!root) build();
     ls('tomori_story_seen', '1');
     open = true; top = window.scrollY; document.documentElement.classList.add('st-lock');
-    hidden = []; Array.prototype.forEach.call(document.body.children, function (el) { if (el !== root && el.id !== 'splash' && el.tagName !== 'SCRIPT') { el.inert = true; hidden.push(el); } });
+    hidden = []; Array.prototype.forEach.call(document.body.children, function (el) { if (el !== root && el.id !== 'splash' && el.id !== 'tob' && el.tagName !== 'SCRIPT') { el.inert = true; hidden.push(el); } });
     root.classList.remove('playing', 'ending'); root.classList.add('show');
     root.querySelector('.st-text').innerHTML = ''; cur = -1;
     setTimeout(function () { var b = root.querySelector('.st-go'); if (b) b.focus(); }, 50);

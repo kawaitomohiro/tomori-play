@@ -1,0 +1,71 @@
+/* 館内：どのページも、映画館の中にいるように見せる（2026-12-31）。幕・照明・客席・電球の列 */
+html{background:var(--bg,#0b0607)!important}body{background:none!important}
+html.shimaru{background:#3a0610!important}html.shimaru body{visibility:hidden}
+#kcu{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
+#kkurai{position:fixed;inset:0;z-index:59;background:#050304;pointer-events:none;opacity:0;transition:opacity .22s}#kkurai.on{opacity:1}#kkurai.ake{transition:opacity .7s}
+.kan{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(circle at 5% 30%,color-mix(in srgb,var(--gold,#ffdf96),transparent 78%),transparent 17vw),radial-gradient(circle at 95% 30%,color-mix(in srgb,var(--gold,#ffdf96),transparent 78%),transparent 17vw),linear-gradient(90deg,#050304e6,transparent 24%,transparent 76%,#050304e6),linear-gradient(#050304b0,transparent 30%,#050304a0),var(--bg,#0b0607)}
+.kan::before{content:"";position:absolute;left:-20%;right:-20%;top:-10%;height:125%;transform-origin:50% 0;background:conic-gradient(from 151deg at 50% 0,transparent,color-mix(in srgb,var(--gold,#ffdf96),transparent 89%) 14deg,color-mix(in srgb,var(--gold,#ffdf96),transparent 84%) 29deg,color-mix(in srgb,var(--gold,#ffdf96),transparent 89%) 44deg,transparent 58deg);animation:eisha 22s ease-in-out infinite alternate}@keyframes eisha{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+/* 電球の列 */
+.den,nav.pages::after,.modal .box::before,#bk h2::after,.ctl::after{content:"";display:block;height:12px;background:radial-gradient(circle,#fff3cf 0 2px,#ffc25c 2.6px,#ff9d2e55 4.5px,transparent 6px) 50% 50%/24px 12px repeat-x}
+nav.pages{position:sticky}nav.pages::after{position:absolute;left:0;right:0;bottom:-7px;pointer-events:none}
+/* 題字の明かり */
+.lit i{font-style:normal;display:inline-block;opacity:.09;animation:lit .5s steps(1) forwards}.shizuka .lit i,.lit.shizuka i{animation:litq 1.4s ease forwards}
+@keyframes lit{0%{opacity:.09}18%{opacity:.95}30%{opacity:.2}46%{opacity:1}58%{opacity:.4}100%{opacity:1;text-shadow:0 0 10px #ffb84d,0 0 38px #ff9d2e,0 0 90px #ff7a1a90}}@keyframes litq{to{opacity:1;text-shadow:0 0 10px #ffb84d,0 0 38px #ff9d2e}}
+#splash{position:fixed!important;inset:0;z-index:70!important;background:transparent!important}
+/* 見える所まで来たら、明かりがつく */
+.mi{opacity:.12;transform:translateY(26px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}.mi.on{opacity:1;transform:none}
+/* 客席 */
+.za{position:relative;margin-top:40px;text-align:center;color:#ffdf96;padding-top:70px;overflow:hidden}.za b{display:block;font:400 clamp(22px,3.4vw,46px) "Limelight","Didot",serif;letter-spacing:.06em;text-shadow:0 0 12px #ff9d2e90}.za svg{display:block;width:100%;min-width:900px;height:auto;margin-top:20px}
+@media print{#kcu,#kkurai,.kan,.za,.den,nav.pages::after,.ctl::after,#splash{display:none!important}.mi{opacity:1;transform:none}html,body{background:#fff!important}html.shimaru body{visibility:visible}}
+@media(prefers-reduced-motion:reduce){.kan::before{animation:none}.lit i{animation-duration:.01s!important;animation-delay:0s!important}.mi{opacity:1;transform:none;transition:none}#kkurai{transition:none}}
+/* ===== 9本の劇のページ ===== */
+section.card>h2 i::before{content:"第"}section.card>h2 i::after{content:"幕"}section.card>h2 i{font-size:.72em;letter-spacing:.08em;vertical-align:.12em}
+section.card{border-image:linear-gradient(90deg,transparent,var(--gold),transparent) 1}
+#koma{background:#050304;padding:20px max(4vw,16px);gap:0}#koma button{padding:22px 5px;background:repeating-linear-gradient(90deg,transparent 0 9px,#f6e6bd3d 9px 21px,transparent 21px 30px) 0 6px/100% 10px no-repeat,repeating-linear-gradient(90deg,transparent 0 9px,#f6e6bd3d 9px 21px,transparent 21px 30px) 0 calc(100% - 6px)/100% 10px no-repeat,#120c0a}
+.pics figure{background:#120c0a;padding:26px 10px 6px;background:repeating-linear-gradient(90deg,transparent 0 9px,#f6e6bd3d 9px 21px,transparent 21px 30px) 0 8px/100% 10px no-repeat,#120c0a;box-shadow:0 14px 40px #0008}.pics figcaption{padding:12px 6px}
+.vers{gap:18px!important;border:0!important}.vers button{position:relative;background:color-mix(in srgb,var(--card),#fff 9%)!important;padding:22px 26px 22px 58px!important;-webkit-mask:radial-gradient(circle 13px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 13px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat}.vers button::before{content:"";position:absolute;left:36px;top:10px;bottom:10px;border-left:3px dotted currentColor;opacity:.55}.vers button.on{background:linear-gradient(100deg,var(--gold),#fff1c8 48%,var(--gold))!important}.vers button:focus-visible{outline-offset:-7px!important;outline-color:#1b0d08!important}
+.ninzu .num{color:#fff3d0;text-shadow:0 0 12px var(--gold),0 0 40px color-mix(in srgb,var(--gold),transparent 40%)}
+.tablewrap{background:#05030466;box-shadow:0 0 0 1px var(--rule),0 18px 50px #0007}.script{background:#fbf5e8;border:0!important;box-shadow:0 0 0 6px #120c0a,0 0 80px color-mix(in srgb,var(--gold),transparent 68%)}
+.big{box-shadow:0 0 0 4px #050304,0 0 0 6px var(--gold),0 0 46px color-mix(in srgb,var(--gold),transparent 50%)!important;margin:10px 6px}
+.links a{transition:.3s}.links a:hover{background:linear-gradient(90deg,color-mix(in srgb,var(--gold),transparent 78%),transparent)!important}
+.zu{box-shadow:0 0 0 8px #120c0a,0 0 60px color-mix(in srgb,var(--gold),transparent 70%)}
+.modal{background:#050304d9!important}.modal .box::before{margin:-6px 0 14px}.modal .box,#doneCard{background:color-mix(in srgb,var(--bg),#050304 45%)!important;box-shadow:0 0 0 1px var(--gold),0 0 90px #000}
+#busy{background:radial-gradient(circle at 50% 50%,#1c1512 0,#050304 70%)!important;color:#ffdf96!important}#busy.on::before{content:"";position:absolute;left:50%;top:50%;width:min(58vw,300px);aspect-ratio:1;translate:-50% -50%;border-radius:50%!important;background:conic-gradient(#ffdf9640 var(--q,0),transparent 0);box-shadow:0 0 0 3px #ffdf9680,inset 0 0 0 14px #050304,inset 0 0 0 16px #ffdf9680;animation:kazoe 1.6s linear infinite}@property --q{syntax:'<angle>';inherits:false;initial-value:0deg}@keyframes kazoe{to{--q:360deg}}
+.ih-c,.ih-how,.ih-mine{background:color-mix(in srgb,var(--card),#000 30%)!important;border-color:var(--rule)!important;transition:.3s}.ih-c:hover{box-shadow:0 0 0 2px var(--gold),0 12px 40px #000a}.ih-b{background:#05030466}.ih-b.on{background:var(--gold)}
+#songs li{transition:.3s}#songs li:has(.on){background:linear-gradient(90deg,color-mix(in srgb,var(--gold),transparent 80%),transparent);padding-left:14px}
+#show.on img{animation:utsu .5s ease both}@keyframes utsu{from{opacity:0;filter:brightness(2.2)}to{opacity:1;filter:none}}
+.juppon a{box-shadow:0 0 0 1px #ffdf9640,0 12px 34px #0009;transition:.35s}.juppon a:hover{box-shadow:0 0 0 2px #ffdf96,0 0 44px color-mix(in srgb,var(--gold),transparent 55%);transform:translateY(-6px)}
+header.sub2 .hfx{z-index:0}header.sub2>h1,header.sub2>p{position:relative;z-index:1}footer{position:relative}
+/* あらすじの終わり：幕が閉じて、言葉だけが残る */
+#story.maku{z-index:61;background:none!important}#story.maku .st-bg,#story.maku .st-amb,#story.maku .st-fx{opacity:0!important}#story.maku .st-shade{background:radial-gradient(ellipse at 50% 46%,#050304b8,#05030466 60%,transparent)!important}#story .st-end .st-big{font:700 clamp(40px,7vw,86px)/1.3 var(--min);color:#ffe3a4;text-shadow:0 0 10px #ffb84d,0 0 38px #ff9d2e}
+#story .st-bg{transition:opacity 1.2s ease,filter 1.2s}#story .st-bg:not(.on){filter:brightness(1.8) blur(6px)}
+@media(max-width:760px){nav.pages::after{background-size:20px 12px}.vers button{padding:18px 18px 18px 48px!important}.vers button::before{left:30px}.kan::before{animation-duration:30s}}
+@media print{.pics figure,.ih-c,.tablewrap,.script{background:none!important;box-shadow:none!important}#koma{display:none}}
+/* 5本の劇の題字（明かりは、点滅させずに、ゆっくりつける） */
+#splash.shizuka{display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s}#splash.shizuka.hide h1{opacity:0;transition:opacity .4s}#splash.shizuka h1{margin:0;font:700 min(11vw,17vh)/1.2 "Shippori Mincho B1","Hiragino Mincho ProN",serif;color:#ffe3a4;text-align:center}#splash.shizuka h1>span{display:block}
+/* 折れ方 */
+section.card>h2,h1,h3,#story .st-end,.vers b{word-break:auto-phrase;text-wrap:balance}
+@media(max-width:760px){section.card>h2{font-size:25px}section.card>h2 i{display:block;border:0;font-size:18px;margin:0}}
+/* 両わきの幕に、文字が隠れないようにする */
+main,.juppon,footer{padding-left:max(24px,5.6vw)!important;padding-right:max(24px,5.6vw)!important}#doneCard{right:max(16px,5.4vw)!important;max-width:calc(100vw - 11vw)}
+@media(min-width:1240px){main,.juppon,footer{padding-left:24px!important;padding-right:24px!important}}
+@media(min-width:761px) and (max-width:1000px){nav.pages{gap:0 17px;padding:0 5vw}nav.pages a{font-size:16px}nav.pages a.top{padding:9px 10px}}
+@media(max-height:500px){nav.pages{position:relative!important;top:0!important}}
+@media print{:root{--ink:#000!important;--sub:#333!important;--gold:#000!important;--line:#999!important;--rule:#999!important;--bg:#fff!important;--card:#fff!important;--btn:#fff!important}main,.juppon,footer{padding:0!important}*{text-shadow:none!important}input[type=text],td input{background:#fff!important;color:#000!important;border:0!important}input[type=range],.vers,.storybtn,.links,.big{display:none!important}.script{max-height:none!important;overflow:visible!important;padding:0!important}section.card{border-image:none;break-inside:auto!important}tr,.ln{break-inside:avoid}.tablewrap{overflow:visible!important}}
+@media(max-width:760px){nav.pages{padding-left:18px!important;padding-right:18px!important;gap:0 15px}}
+@media print{.ninzu .num{color:#000!important}.pics figure{break-inside:avoid}}
+
+/* ===== 上の帯（2026-12-31）：トップへもどる道は、どのページでも左上の同じ所。劇の中のもくじとは分ける ===== */
+#tob{position:fixed;left:0;right:0;top:0;height:56px;z-index:62;display:flex;align-items:center;gap:16px;padding:0 max(2.4vw,10px);background:#050304;border-bottom:2px solid #ffdf96;color:#fff4dc;font:700 18px/1.3 "BIZ UDPGothic","Hiragino Sans",sans-serif;transition:opacity .3s}html.iku #tob{opacity:0}
+#tob .ie{flex:none;display:flex;align-items:center;gap:7px;height:42px;padding:0 16px 0 12px;background:#ffdf96;color:#1a0d06;text-decoration:none;white-space:nowrap}#tob .ie svg{width:22px;height:22px}#tob .ie:hover{background:#fff}
+#tob .ima{flex:1;min-width:0;display:flex;align-items:center;gap:10px;white-space:nowrap;overflow:hidden}#tob .ima b,#tob .ima a{overflow:hidden;text-overflow:ellipsis;font-weight:700}#tob .ima a{color:#ffdf96;text-underline-offset:5px;padding:9px 0}#tob .ima a:hover{color:#fff}#tob .ima .ko{flex:none}#tob .ima i{font-style:normal;opacity:.7}
+#tob em{flex:none;font:400 21px "Limelight","Didot",serif;letter-spacing:.05em;color:#ffdf96}
+#tob .mk{all:unset;box-sizing:border-box;flex:none;display:none;height:42px;padding:0 14px;line-height:42px;color:#ffdf96;box-shadow:inset 0 0 0 2px #ffdf96;cursor:pointer}#tob.itsumo .mk{display:block}#tob .mk:hover{background:#5d0c18}#tob :focus-visible{outline:3px solid #fff;outline-offset:2px}
+#tobm{position:absolute;right:0;top:56px;width:min(420px,100vw);background:#050304;border:2px solid #ffdf96;border-top:0;display:grid;grid-template-columns:1fr 1fr;padding:8px;max-height:calc(100vh - 70px);overflow:auto}#tobm[hidden]{display:none}#tobm a{color:#fff4dc;text-decoration:none;padding:13px 12px;font-size:18px}#tobm a:hover{background:#5d0c18}#tobm a.on{color:#ffdf96;box-shadow:inset 4px 0 0 #ffdf96}
+html.tobi body{padding-top:56px}html.tobi{scroll-padding-top:130px}html.tobi #haiyaku{scroll-margin-top:0}html.tobi nav.pages{top:56px}html.tobi header.hero{height:calc(100svh - 56px)}
+html.tobi #story .st-prog{top:56px}html.tobi #story .st-hint{margin-top:56px}html.tobi #story .st-start{padding-top:72px}
+.sugu a{display:inline-block;margin:6px 0 2px;padding:.55em 1.3em;background:var(--gold);color:#1b0d08;font-weight:700;font-size:20px;text-decoration:none}.sugu a:hover{background:#fff}
+html.showing #tob,html:has(body.big) #tob,html:fullscreen #tob{display:none}
+@media(max-width:760px){html.tobi{scroll-padding-top:74px}html.tobi nav.pages{position:relative!important;top:0!important;z-index:1}#tob{gap:10px;font-size:16px;padding:0 10px}#tob .ie{padding:0 12px 0 9px}#tob .ie span,#tob em{display:none}#tob .ima{gap:6px}#tob .mk{display:block;padding:0 10px}}
+@media(min-width:761px) and (max-width:1000px){#tob em{display:none}}
+@media print{#tob{display:none!important}html.tobi body{padding-top:0!important}.sugu{display:none}}

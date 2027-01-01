@@ -1,0 +1,10 @@
+/* トモリの素材ページを館内の見た目に。図や大きく映す画面の作りは変えない */
+body{padding-left:max(14px,5.8vw)!important;padding-right:max(14px,5.8vw)!important}
+/* 大きく映す時・動きを1つずつ見る時は、幕を出さない */
+html.showing #kcu,html:has(body.big) #kcu,html.showing .za,body.big .za,html.showing .kan,body.big .kan,html:fullscreen #kcu,html:fullscreen .za{display:none!important}
+body.big{padding:4px 6px!important}
+.ctl::after{display:none!important}
+.za{margin-left:-5.8vw;margin-right:-5.8vw}
+nav.pubnav{border-radius:0!important;background:#050304a0!important}
+@media print{body{padding:0!important}}
+body:not(.big) #fullBtn{right:max(18px,5.8vw)!important}
