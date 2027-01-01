@@ -165,7 +165,8 @@ html.st-lock,html.st-lock body{overflow:hidden}
 <nav class="pages">
   <a href="#story" id="storyNav">あらすじ</a>
   <a href="#haiyaku">配役と台本</a>
-  <a href="#word">Wordで出す</a>
+  <a href="#word">Word</a>
+  <a href="#sasshi">冊子PDF</a>
   <a href="pages/butai.html">舞台</a>
   <a href="pages/haikei.html">背景</a>
   <a href="pages/ongaku.html">音楽</a>
@@ -192,7 +193,7 @@ html.st-lock,html.st-lock body{overflow:hidden}
     <span>人（20〜140人）</span>
   </div>
   <input type="range" id="nRange" min="20" max="140" value="68" aria-label="人数">
-  <div class="summary" id="summary"></div><p class="sugu"><a href="#word">この人数で、Wordの台本を出す</a></p>
+  <div class="summary" id="summary"></div><p class="sugu"><a href="#word">この人数で、Wordの台本を出す</a>　<a href="#sasshi">折って本になる冊子のPDFを作る</a></p>
   <p class="note">人数が少ないときは、小さな役のセリフをほかの役がまとめて言います（兼ね役）。多いときは、主な役を場面ごとに交代（①②③…）し、83人からは「星の語り部」（場面のつなぎの群読）がふえます。どの人数でも、全員にセリフが2つ以上あります。68人がもとの台本です。</p>
 </section>
 
@@ -220,6 +221,10 @@ html.st-lock,html.st-lock body{overflow:hidden}
   <p><label class="ck"><input type="checkbox" id="mark" checked> 見直したい所に黄色の印をつける</label></p>
   <button type="button" class="big" id="dl">📄 Wordの台本を作る</button>
   <p class="note">セリフ・ト書き・場面の見出しは、それぞれ「セリフ」「ト書き」「場面」という名前のスタイルです。スタイルを変えると、台本全体がまとめて変わります。Macのプレビューでは書体が置きかわることがあります（Windowsでは BIZ UD明朝・ゴシック）。</p>
+</section>
+
+<section class="card" id="sasshi">
+  <h2>⑤ 折って本になる冊子のPDF</h2>
 </section>
 
 <section class="card">
@@ -283,7 +288,7 @@ html.st-lock,html.st-lock body{overflow:hidden}
   var sp=document.getElementById('splash');
   try{if(sessionStorage.getItem('mita_tomori'))window.__noSplash=1;sessionStorage.setItem('mita_tomori','1')}catch(e){}
   /* はじめて開いた人には、トップ画面のあとにあらすじを出す */
-  var hs=location.hash;if(/^#(haiyaku|word|riyou|story)$/.test(hs)){window.__noSplash=1;if(hs!='#story')window.__noStory=1}
+  var hs=location.hash;if(/^#(haiyaku|word|sasshi|riyou|story)$/.test(hs)){window.__noSplash=1;if(hs!='#story')window.__noStory=1}
   function afterSplash(){ if(hs=='#story'||!window.__noStory && !TomoriStory.seen()) TomoriStory.show(); }
   if(window.__noSplash){sp.remove();afterSplash();}else{setTimeout(function(){sp.classList.add('hide');afterSplash();setTimeout(function(){sp.remove();},1600);},2600);}
   document.getElementById('storyBtn').addEventListener('click',function(){TomoriStory.show();});
@@ -355,6 +360,9 @@ html.st-lock,html.st-lock body{overflow:hidden}
   ask.addEventListener('click',function(e){if(e.target===ask)ask.classList.remove('on');});
 
   var msg=document.getElementById('msgModal'); document.getElementById('msgOk').addEventListener('click',function(){msg.classList.remove('on');});
+  /* 冊子のPDF */
+  window.SASSHI_P={c:'common/',e:'sasshi_e.js',get:function(){return Sasshi.geki(SasshiSrc.tomori(R,names,document.querySelector('main section.card p').textContent));},key:function(){return N+JSON.stringify(names);},n:function(){return N;},review:function(){return (R.review||[]).length;},file:function(){return 'トモリの火が消えた夜_'+N+'人';}};
+
   /* Word */
   var busy=false;
   document.getElementById('dl').addEventListener('click',function(){
@@ -393,5 +401,5 @@ html.st-lock,html.st-lock body{overflow:hidden}
   render();
 })();
 </script>
-<script src="common/kannai.js"></script></body>
+<script src="common/sasshi_src.js"></script><script src="common/sasshi_ui.js"></script><script src="common/kannai.js"></script></body>
 </html>
